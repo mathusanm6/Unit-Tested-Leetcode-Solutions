@@ -9,9 +9,9 @@ int maxProfit(const std::vector<int>& prices) {
         return 0;
     }
 
-    int maxProfit = 0;
-    for (size_t i = 1; i < prices.size(); ++i) {
-        maxProfit += std::max(0, prices[i] - prices[i - 1]);
+    int totalSum = 0;
+    for (size_t i = 0; i < prices.size() - 1; ++i) {
+        totalSum += std::max(0, prices[i + 1] - prices[i]);
     }
-    return maxProfit;
+    return totalSum;
 }
