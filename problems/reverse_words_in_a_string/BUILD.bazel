@@ -1,3 +1,5 @@
-load("//problems:defs.bzl", "leetcode_problem")
+load("//problems:defs.bzl", "leetcode_cc_problem", "leetcode_py_problem")
 
-leetcode_problem()
+leetcode_cc_problem()
+
+leetcode_py_problem()

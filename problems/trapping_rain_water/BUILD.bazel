@@ -1,6 +1,15 @@
-load("//problems:defs.bzl", "leetcode_problem")
+load("//problems:defs.bzl", "leetcode_cc_problem", "leetcode_py_problem")
 
-leetcode_problem(
+leetcode_cc_problem(
+    variants = [
+        "brute_force",
+        "dynamic_programming",
+        "monotonic_stack",
+        "two_pointers",
+    ],
+)
+
+leetcode_py_problem(
     variants = [
         "brute_force",
         "dynamic_programming",

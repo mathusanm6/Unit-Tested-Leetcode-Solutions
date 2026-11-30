@@ -1,10 +1,17 @@
-load("//problems:defs.bzl", "leetcode_problem")
+load("//problems:defs.bzl", "leetcode_cc_problem", "leetcode_py_problem")
 
-leetcode_problem(
-	variants = [
-		"reversal",
-		"extra_space",
-		"repeated_shift",
-	],
+leetcode_cc_problem(
+    variants = [
+        "reversal",
+        "extra_space",
+        "repeated_shift",
+    ],
 )
 
+leetcode_py_problem(
+    variants = [
+        "reversal",
+        "extra_space",
+        "repeated_shift",
+    ],
+)

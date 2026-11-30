@@ -1,12 +1,21 @@
-load("//problems:defs.bzl", "leetcode_problem")
+load("//problems:defs.bzl", "leetcode_cc_problem", "leetcode_py_problem")
 
-leetcode_problem(
+leetcode_cc_problem(
     variants = [
         "vertical_scanning",
         "horizontal_scanning",
         "min_max",
         "trie",
     ],
-    extra_cc_deps = ["//common/tries"],
-    extra_py_deps = ["//common"],
+    extra_deps = ["//common/tries"],
+)
+
+leetcode_py_problem(
+    variants = [
+        "vertical_scanning",
+        "horizontal_scanning",
+        "min_max",
+        "trie",
+    ],
+    extra_deps = ["//common"],
 )

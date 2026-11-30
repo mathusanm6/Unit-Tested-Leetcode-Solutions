@@ -1,8 +1,15 @@
-load("//problems:defs.bzl", "leetcode_problem")
+load("//problems:defs.bzl", "leetcode_cc_problem", "leetcode_py_problem")
 
-leetcode_problem(
-	variants = [
-		"sorting",
-		"counting_sort",
-	],
+leetcode_cc_problem(
+    variants = [
+        "sorting",
+        "counting_sort",
+    ],
+)
+
+leetcode_py_problem(
+    variants = [
+        "sorting",
+        "counting_sort",
+    ],
 )
