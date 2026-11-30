@@ -59,6 +59,7 @@ print_status "Staged files: $(echo "$STAGED_FILES" | tr '\n' ' ')"
 # Check what types of files are changed
 HAS_PYTHON_FILES=false
 HAS_CPP_FILES=false
+HAS_GO_FILES=false
 HAS_PROBLEM_FILES=false
 HAS_CODE_FILES=false
 
@@ -78,13 +79,20 @@ while IFS= read -r file; do
                 HAS_PROBLEM_FILES=true
             fi
             ;;
+        *.go)
+            HAS_GO_FILES=true
+            HAS_CODE_FILES=true
+            if [[ "$file" == problems/* ]]; then
+                HAS_PROBLEM_FILES=true
+            fi
+            ;;
         problems/*)
             HAS_PROBLEM_FILES=true
             ;;
     esac
 done <<< "$STAGED_FILES"
 
-print_status "Change analysis: Python=${HAS_PYTHON_FILES}, C++=${HAS_CPP_FILES}, Problems=${HAS_PROBLEM_FILES}, Code=${HAS_CODE_FILES}"
+print_status "Change analysis: Python=${HAS_PYTHON_FILES}, C++=${HAS_CPP_FILES}, Go=${HAS_GO_FILES}, Problems=${HAS_PROBLEM_FILES}, Code=${HAS_CODE_FILES}"
 
 CURRENT_STEP=1
 TOTAL_STEPS=2
@@ -170,8 +178,8 @@ else
     print_status "Skipping tests (no problem files changed)"
 fi
 
-# Step 4: Lint code (only if Python or C++ files are changed)
-if [ "$HAS_PYTHON_FILES" = true ] || [ "$HAS_CPP_FILES" = true ]; then
+# Step 4: Lint code (only if Python, C++, or Go files are changed)
+if [ "$HAS_PYTHON_FILES" = true ] || [ "$HAS_CPP_FILES" = true ] || [ "$HAS_GO_FILES" = true ]; then
     print_status "Step ${CURRENT_STEP}/${TOTAL_STEPS}: Linting code..."
     
     # Run specific linting based on file types
@@ -189,6 +197,13 @@ if [ "$HAS_PYTHON_FILES" = true ] || [ "$HAS_CPP_FILES" = true ]; then
             LINT_SUCCESS=false
         fi
     fi
+
+    if [ "$HAS_GO_FILES" = true ]; then
+        print_status "Linting Go files..."
+        if ! ./scripts/lint.sh go; then
+            LINT_SUCCESS=false
+        fi
+    fi
     
     if [ "$LINT_SUCCESS" = true ]; then
         print_success "Code linting passed"
@@ -199,7 +214,7 @@ if [ "$HAS_PYTHON_FILES" = true ] || [ "$HAS_CPP_FILES" = true ]; then
         exit 1
     fi
 else
-    print_status "Skipping linting (no Python or C++ files changed)"
+    print_status "Skipping linting (no Python, C++, or Go files changed)"
 fi
 
 

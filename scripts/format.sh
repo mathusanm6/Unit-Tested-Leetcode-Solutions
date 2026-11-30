@@ -41,6 +41,21 @@ format_py() {
     fi
 }
 
+format_go() {
+    echo -e "${BLUE}Formatting Go files...${RESET}"
+    if command -v gofmt >/dev/null 2>&1; then
+        local go_files
+        go_files=$(find common problems -name '*.go')
+        if [ -n "$go_files" ]; then
+            echo "$go_files" | xargs gofmt -w
+        fi
+        echo -e "${GREEN}Go files formatted with gofmt.${RESET}"
+    else
+        echo -e "${RED}gofmt not found. Please install Go to format Go files.${RESET}"
+        return 1
+    fi
+}
+
 case "$TARGET" in
     cpp)
         format_cpp
@@ -48,13 +63,18 @@ case "$TARGET" in
     py|python)
         format_py
         ;;
+    go|golang)
+        format_go
+        ;;
     all)
         format_cpp
         echo ""
         format_py
+        echo ""
+        format_go
         ;;
     *)
-        echo -e "${RED}Unknown target: $TARGET. Use: all, cpp, or py${RESET}"
+        echo -e "${RED}Unknown target: $TARGET. Use: all, cpp, py, or go${RESET}"
         exit 1
         ;;
 esac
