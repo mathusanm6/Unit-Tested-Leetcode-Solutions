@@ -6,23 +6,31 @@ File templates for Step 4 of `SKILL.md`, plus the mechanical adaptation rules.
 
 Single solution:
 ```python
-load("//problems:defs.bzl", "leetcode_problem")
+load("//problems:defs.bzl", "leetcode_cc_problem", "leetcode_go_problem", "leetcode_py_problem")
 
-leetcode_problem()
+leetcode_cc_problem()
+
+leetcode_py_problem()
+
+leetcode_go_problem()
 ```
 
 Multiple solutions:
 ```python
-load("//problems:defs.bzl", "leetcode_problem")
+load("//problems:defs.bzl", "leetcode_cc_problem", "leetcode_go_problem", "leetcode_py_problem")
 
-leetcode_problem(
-    variants = [
-        "hash_map",
-        "brute_force",
-    ],
-)
+variants = [
+    "hash_map",
+    "brute_force",
+]
+
+leetcode_cc_problem(variants = variants)
+
+leetcode_py_problem(variants = variants)
+
+leetcode_go_problem(variants = variants)
 ```
-*(For tree problems using `TreeNode`, pass `extra_cc_deps = ["//common/trees"]` and `extra_py_deps = ["//common"]`).*
+*(Omit `leetcode_go_problem` if no Go solution is provided. For tree problems using `TreeNode`, pass `extra_deps = ["//common/trees"]` to `leetcode_cc_problem`, `extra_deps = ["//common"]` to `leetcode_py_problem`, and `extra_deps = ["//common/trees:trees_go"]` to `leetcode_go_problem`).*
 
 ## `config.yml`
 
@@ -38,6 +46,7 @@ problem:
 solutions:
   python: "problems/merge_sorted_array/merge_sorted_array.py"
   cpp: "problems/merge_sorted_array/merge_sorted_array.cc"
+  go: "problems/merge_sorted_array/merge_sorted_array.go"
 
 complexity:
   time: "O(m + n)"
@@ -60,11 +69,13 @@ solutions:
   - name: "Hash Map"
     python: "problems/two_sum/two_sum_hash_map.py"
     cpp: "problems/two_sum/two_sum_hash_map.cc"
+    go: "problems/two_sum/two_sum_hash_map.go"
     time: "O(n)"
     space: "O(n)"
   - name: "Brute Force"
     python: "problems/two_sum/two_sum_brute_force.py"
     cpp: "problems/two_sum/two_sum_brute_force.cc"
+    go: "problems/two_sum/two_sum_brute_force.go"
     time: "O(n^2)"
     space: "O(1)"
 
@@ -200,6 +211,51 @@ INSTANTIATE_TEST_SUITE_P(
   from common import TreeNode
   ```
 - C++: `#include "../../common/trees/treenode.h"`.
+- Go: `import "github.com/mathusanm6/LeetCode/common/trees"` and use `*trees.TreeNode`.
+
+## `<snake>.go` & `<snake>_test.go` (when Go is provided)
+
+- Package name is `<snake>` (e.g. `package two_sum`, `package merge_sorted_array`).
+- Free function only (no `type Solution struct{}`).
+- `<snake>_test.go` uses standard library `testing` with table-driven `t.Run` subtests matching the Python `ids` names (`snake_case`):
+  ```go
+  package merge_sorted_array
+
+  import (
+  	"reflect"
+  	"testing"
+  )
+
+  func TestMerge(t *testing.T) {
+  	tests := []struct {
+  		name     string
+  		nums1    []int
+  		m        int
+  		nums2    []int
+  		n        int
+  		expected []int
+  	}{
+  		{
+  			name:     "basic_example",
+  			nums1:    []int{1, 2, 3, 0, 0, 0},
+  			m:        3,
+  			nums2:    []int{2, 5, 6},
+  			n:        3,
+  			expected: []int{1, 2, 2, 3, 5, 6},
+  		},
+  	}
+
+  	for _, tc := range tests {
+  		t.Run(tc.name, func(t *testing.T) {
+  			nums1 := append([]int(nil), tc.nums1...)
+  			merge(nums1, tc.m, tc.nums2, tc.n)
+  			if !reflect.DeepEqual(nums1, tc.expected) {
+  				t.Errorf("got %v, want %v", nums1, tc.expected)
+  			}
+  		})
+  	}
+  }
+  ```
 
 ## Adapting the code (mechanical changes only)
 

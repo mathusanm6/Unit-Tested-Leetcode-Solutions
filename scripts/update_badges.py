@@ -43,7 +43,25 @@ def count_python_problems():
     return python_count
 
 
-def update_readme_badges(cpp_count, python_count):
+def count_go_problems():
+    """Count Go problems in the problems directory."""
+    problems_dir = Path("problems")
+    if not problems_dir.exists():
+        return 0
+
+    go_count = 0
+    for problem_dir in problems_dir.iterdir():
+        if problem_dir.is_dir():
+            go_files = [
+                f for f in problem_dir.glob("*.go") if not f.name.endswith("_test.go")
+            ]
+            if go_files:
+                go_count += 1
+
+    return go_count
+
+
+def update_readme_badges(cpp_count, python_count, go_count):
     """Update the README.md file with new badge counts."""
     readme_path = Path("README.md")
     if not readme_path.exists():
@@ -57,6 +75,7 @@ def update_readme_badges(cpp_count, python_count):
     # Define the new badge lines
     cpp_badge = f"[![C++ Solutions](https://img.shields.io/badge/C%2B%2B%20Solutions-{cpp_count}-blue?style=flat-square&logo=cplusplus&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)"
     python_badge = f"[![Python Solutions](https://img.shields.io/badge/Python%20Solutions-{python_count}-blue?style=flat-square&logo=python&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)"
+    go_badge = f"[![Go Solutions](https://img.shields.io/badge/Go%20Solutions-{go_count}-blue?style=flat-square&logo=go&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)"
 
     # Update C++ badge
     cpp_pattern = r"\[\!\[C\+\+ Solutions\].*?\)\]\(.*?\)"
@@ -72,6 +91,13 @@ def update_readme_badges(cpp_count, python_count):
     else:
         print("WARNING: Python badge pattern not found in README.md")
 
+    # Update Go badge
+    go_pattern = r"\[\!\[Go Solutions\].*?\)\]\(.*?\)"
+    if re.search(go_pattern, content):
+        content = re.sub(go_pattern, go_badge, content)
+    else:
+        print("WARNING: Go badge pattern not found in README.md")
+
     # Write the updated content back
     with open(readme_path, "w", encoding="utf-8") as f:
         f.write(content)
@@ -86,15 +112,18 @@ def main():
     # Count problems in each language
     cpp_count = count_cpp_problems()
     python_count = count_python_problems()
+    go_count = count_go_problems()
 
     print(f"📊 Found {cpp_count} C++ problems")
     print(f"📊 Found {python_count} Python problems")
+    print(f"📊 Found {go_count} Go problems")
 
     # Update the README
-    if update_readme_badges(cpp_count, python_count):
+    if update_readme_badges(cpp_count, python_count, go_count):
         print("✅ README.md badges updated successfully!")
         print(f"   C++ Solutions: {cpp_count}")
         print(f"   Python Solutions: {python_count}")
+        print(f"   Go Solutions: {go_count}")
     else:
         print("❌ Failed to update README.md")
         return 1

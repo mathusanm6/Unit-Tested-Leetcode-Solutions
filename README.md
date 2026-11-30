@@ -5,21 +5,23 @@
 ### Code Quality & Testing
 [![C++](https://img.shields.io/github/actions/workflow/status/mathusanm6/LeetCode/cpp.yml?branch=main&label=C%2B%2B&logo=cplusplus&logoColor=white&style=flat-square)](https://github.com/mathusanm6/LeetCode/actions/workflows/cpp.yml)
 [![Python](https://img.shields.io/github/actions/workflow/status/mathusanm6/LeetCode/python.yml?branch=main&label=Python&logo=python&logoColor=white&style=flat-square)](https://github.com/mathusanm6/LeetCode/actions/workflows/python.yml)
+[![Go](https://img.shields.io/github/actions/workflow/status/mathusanm6/LeetCode/go.yml?branch=main&label=Go&logo=go&logoColor=white&style=flat-square)](https://github.com/mathusanm6/LeetCode/actions/workflows/go.yml)
 
 ### Repository Stats
 
 [![C++ Solutions](https://img.shields.io/badge/C%2B%2B%20Solutions-32-blue?style=flat-square&logo=cplusplus&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)
 [![Python Solutions](https://img.shields.io/badge/Python%20Solutions-32-blue?style=flat-square&logo=python&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)
+[![Go Solutions](https://img.shields.io/badge/Go%20Solutions-0-blue?style=flat-square&logo=go&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)
 
 </div>
 
 ## Description
 
-LeetCode problem solutions implemented in C++20 and Python 3, hermetically built and tested with [Bazel](https://bazel.build).
+LeetCode problem solutions implemented in C++20, Python 3, and Go, hermetically built and tested with [Bazel](https://bazel.build).
 
 Each problem includes:
 - Multiple approaches (e.g. brute force, two-pointer, greedy, dynamic programming) with time and space complexity notes
-- Unit test coverage with GoogleTest (C++) and pytest (Python)
+- Unit test coverage with GoogleTest (C++), pytest (Python), and `testing` (Go)
 - Shared data structure implementations in `common/` (e.g. `TreeNode`, `ListNode`)
 
 ## Directory Layout
@@ -34,7 +36,9 @@ problems/<problem_name>/
 ├── <name>.h          # C++ header
 ├── <name>_test.cc    # GoogleTest suite
 ├── <name>.py         # Python solution
-└── <name>_test.py    # pytest suite
+├── <name>_test.py    # pytest suite
+├── <name>.go         # Go solution (optional)
+└── <name>_test.go    # Go testing suite (optional)
 ```
 
 ## Testing
@@ -45,32 +49,36 @@ All tests run hermetically through Bazel:
 # Run all tests
 bazel test //problems/...
 
-# Run all tests for a specific problem
-bazel test //problems/two_sum:test
+# Run all tests for a specific problem (all declared languages)
+bazel test //problems/two_sum:all
 
 # Run tests by language
 bazel test --test_tag_filters=cc //problems/...   # C++ (GoogleTest)
 bazel test --test_tag_filters=py //problems/...   # Python (pytest)
+bazel test --test_tag_filters=go //problems/...   # Go (testing)
 
 # Run a single language target for a problem
 bazel test //problems/two_sum:cc_test
 bazel test //problems/two_sum:py_test
+bazel test //problems/two_sum:go_test
 ```
 
 ## Formatting & Linting
 
-Formatting and linting use `clang-format` and `clang-tidy` for C++, and `ruff` for Python:
+Formatting and linting use `clang-format` and `clang-tidy` for C++, `ruff` for Python, and `gofmt` and `golangci-lint` for Go:
 
 ```bash
 # Format code
-./scripts/format.sh          # both C++ and Python
+./scripts/format.sh          # C++, Python, and Go
 ./scripts/format.sh cpp      # C++ only
 ./scripts/format.sh py       # Python only
+./scripts/format.sh go       # Go only
 
 # Lint code
-./scripts/lint.sh            # both C++ and Python
+./scripts/lint.sh            # C++, Python, and Go
 ./scripts/lint.sh cpp        # C++ only
 ./scripts/lint.sh py         # Python only
+./scripts/lint.sh go         # Go only
 ```
 
 Pre-commit hooks can be installed to format, lint, and run tests before committing:
