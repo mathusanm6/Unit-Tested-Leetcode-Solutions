@@ -4,7 +4,7 @@
 #include <vector>
 
 int candy(std::vector<int>& ratings) {
-    int n = static_cast<int>(ratings.size());
+    const int n = static_cast<int>(ratings.size());
     std::vector<int> candies(n, 1);
 
     // Left to Right Pass
@@ -15,13 +15,13 @@ int candy(std::vector<int>& ratings) {
     }
 
     // Right to Left Pass + Running Sum
-    int total_candies = candies[n - 1];
+    int totalCandies = candies[n - 1];
     for (int i = n - 2; i >= 0; i--) {
         if (ratings[i] > ratings[i + 1]) {
             candies[i] = std::max(candies[i], candies[i + 1] + 1);
         }
-        total_candies += candies[i];
+        totalCandies += candies[i];
     }
 
-    return total_candies;
+    return totalCandies;
 }
