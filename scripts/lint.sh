@@ -96,9 +96,16 @@ lint_go() {
         return 1
     fi
 
-    if find common -name '*.go' | grep -q .; then
-        golangci-lint run ./common/...
-    fi
+    for dir in common/*/; do
+        [ -d "$dir" ] || continue
+        local common_go_files=()
+        while IFS= read -r -d '' f; do
+            common_go_files+=("$f")
+        done < <(find "$dir" -maxdepth 1 -name '*.go' -print0)
+        if [ ${#common_go_files[@]} -gt 0 ]; then
+            golangci-lint run "${common_go_files[@]}"
+        fi
+    done
 
     for dir in problems/*/; do
         [ -d "$dir" ] || continue
@@ -115,7 +122,7 @@ lint_go() {
         if [ ${#sol_files[@]} -eq 0 ]; then
             continue
         elif [ ${#sol_files[@]} -eq 1 ]; then
-            golangci-lint run "./${dir}..."
+            golangci-lint run "${sol_files[@]}" "${test_files[@]}"
         else
             # Lint each variant separately with the shared test file to avoid duplicate symbol errors.
             for sol in "${sol_files[@]}"; do
