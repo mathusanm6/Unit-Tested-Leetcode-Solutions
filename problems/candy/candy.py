@@ -2,14 +2,16 @@ def candy(ratings: list[int]) -> int:
     n = len(ratings)
     candies = [1] * n
 
-    # 1. Left-to-right pass
+    # Left to Right Pass
     for i in range(1, n):
-        if ratings[i] > ratings[i - 1]:
+        if ratings[i - 1] < ratings[i]:
             candies[i] = candies[i - 1] + 1
 
-    # 2. Right-to-left pass
+    # Right to Left Pass + Running Sum
+    total_candies = candies[n - 1]
     for i in range(n - 2, -1, -1):
         if ratings[i] > ratings[i + 1]:
             candies[i] = max(candies[i], candies[i + 1] + 1)
+        total_candies += candies[i]
 
-    return sum(candies)
+    return total_candies
