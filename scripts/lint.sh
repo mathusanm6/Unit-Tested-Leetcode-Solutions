@@ -87,6 +87,50 @@ lint_py() {
     fi
 }
 
+lint_go() {
+    echo -e "${BLUE}Linting Go files...${RESET}"
+    if ! command -v golangci-lint >/dev/null 2>&1; then
+        echo -e "${RED}golangci-lint not found.${RESET}"
+        echo -e "${YELLOW}macOS:${RESET} Install via Homebrew: ${BLUE}brew install golangci-lint${RESET}"
+        echo -e "${YELLOW}Linux:${RESET} Install via Go:       ${BLUE}go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest${RESET}"
+        return 1
+    fi
+
+    if find common -name '*.go' | grep -q .; then
+        golangci-lint run ./common/...
+    fi
+
+    for dir in problems/*/; do
+        [ -d "$dir" ] || continue
+        local sol_files=()
+        local test_files=()
+        while IFS= read -r -d '' f; do
+            if [[ "$f" == *_test.go ]]; then
+                test_files+=("$f")
+            else
+                sol_files+=("$f")
+            fi
+        done < <(find "$dir" -maxdepth 1 -name '*.go' -print0)
+
+        if [ ${#sol_files[@]} -eq 0 ]; then
+            continue
+        elif [ ${#sol_files[@]} -eq 1 ]; then
+            golangci-lint run "./${dir}..."
+        else
+            # Lint each variant separately with the shared test file to avoid duplicate symbol errors.
+            for sol in "${sol_files[@]}"; do
+                if [ ${#test_files[@]} -gt 0 ]; then
+                    golangci-lint run "$sol" "${test_files[@]}"
+                else
+                    golangci-lint run "$sol"
+                fi
+            done
+        fi
+    done
+
+    echo -e "${GREEN}Go linting complete. No issues found.${RESET}"
+}
+
 case "$TARGET" in
     cpp)
         lint_cpp
@@ -94,13 +138,18 @@ case "$TARGET" in
     py|python)
         lint_py
         ;;
+    go|golang)
+        lint_go
+        ;;
     all)
         lint_cpp
         echo ""
         lint_py
+        echo ""
+        lint_go
         ;;
     *)
-        echo -e "${RED}Unknown target: $TARGET. Use: all, cpp, or py${RESET}"
+        echo -e "${RED}Unknown target: $TARGET. Use: all, cpp, py, or go${RESET}"
         exit 1
         ;;
 esac
