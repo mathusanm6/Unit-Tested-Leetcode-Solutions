@@ -9,6 +9,7 @@ solutions:
   - name: "Greedy (Two Passes)"
     python: "problems/candy/candy.py"
     cpp: "problems/candy/candy.cc"
+    go: "problems/candy/candy.go"
     time: "O(n)"
     space: "O(n)"
 
