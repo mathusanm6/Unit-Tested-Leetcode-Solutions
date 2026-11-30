@@ -11,7 +11,7 @@
 
 [![C++ Solutions](https://img.shields.io/badge/C%2B%2B%20Solutions-32-blue?style=flat-square&logo=cplusplus&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)
 [![Python Solutions](https://img.shields.io/badge/Python%20Solutions-32-blue?style=flat-square&logo=python&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)
-[![Go Solutions](https://img.shields.io/badge/Go%20Solutions-0-blue?style=flat-square&logo=go&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)
+[![Go Solutions](https://img.shields.io/badge/Go%20Solutions-1-blue?style=flat-square&logo=go&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)
 
 </div>
 
@@ -140,7 +140,7 @@ Pre-commit hooks can be installed to format, lint, and run tests before committi
 | 58 | [Length of Last Word](https://leetcode.com/problems/length-of-last-word/) | Easy | String Traversal | [Python](./problems/length_of_last_word/length_of_last_word.py), [C++](./problems/length_of_last_word/length_of_last_word.cc) | _O(n)_ | _O(1)_ |  |
 | 68 | [Text Justification](https://leetcode.com/problems/text-justification/) | Hard | Greedy | [Python](./problems/text_justification/text_justification.py), [C++](./problems/text_justification/text_justification.cc) | _O(k * maxWidth), where k is the number of lines_ | _O(maxWidth)_ |  |
 | 80 | [Remove Duplicates from Sorted Array II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/) | Medium | Two Pointers | [Python](./problems/remove_duplicates_from_sorted_array_ii/remove_duplicates_from_sorted_array_ii.py), [C++](./problems/remove_duplicates_from_sorted_array_ii/remove_duplicates_from_sorted_array_ii.cc) | _O(n)_ | _O(1)_ |  |
-| 88 | [Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) | Easy | Two Pointers | [Python](./problems/merge_sorted_array/merge_sorted_array.py), [C++](./problems/merge_sorted_array/merge_sorted_array.cc) | _O(m + n)_ | _O(1)_ |  |
+| 88 | [Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) | Easy | Two Pointers | [Python](./problems/merge_sorted_array/merge_sorted_array.py), [C++](./problems/merge_sorted_array/merge_sorted_array.cc), [Go](./problems/merge_sorted_array/merge_sorted_array.go) | _O(m + n)_ | _O(1)_ |  |
 | 121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Easy | Dynamic Programming | [Python](./problems/best_time_to_buy_and_sell_stock/best_time_to_buy_and_sell_stock_dynamic_programming.py), [C++](./problems/best_time_to_buy_and_sell_stock/best_time_to_buy_and_sell_stock_dynamic_programming.cc) | _O(n)_ | _O(1)_ |  |
 |  |  |  | Greedy | [Python](./problems/best_time_to_buy_and_sell_stock/best_time_to_buy_and_sell_stock_greedy.py), [C++](./problems/best_time_to_buy_and_sell_stock/best_time_to_buy_and_sell_stock_greedy.cc) | _O(n)_ | _O(1)_ |  |
 | 122 | [Best Time to Buy and Sell Stock II](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/) | Medium | Dynamic Programming | [Python](./problems/best_time_to_buy_and_sell_stock_ii/best_time_to_buy_and_sell_stock_ii_dynamic_programming.py), [C++](./problems/best_time_to_buy_and_sell_stock_ii/best_time_to_buy_and_sell_stock_ii_dynamic_programming.cc) | _O(n)_ | _O(1)_ |  |

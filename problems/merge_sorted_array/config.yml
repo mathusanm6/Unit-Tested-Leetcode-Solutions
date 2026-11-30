@@ -9,6 +9,7 @@ solutions:
   - name: "Two Pointers"
     python: "problems/merge_sorted_array/merge_sorted_array.py"
     cpp: "problems/merge_sorted_array/merge_sorted_array.cc"
+    go: "problems/merge_sorted_array/merge_sorted_array.go"
     time: "O(m + n)"
     space: "O(1)"
 
