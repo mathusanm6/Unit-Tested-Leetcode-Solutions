@@ -11,7 +11,7 @@
 
 [![C++ Solutions](https://img.shields.io/badge/C%2B%2B%20Solutions-32-blue?style=flat-square&logo=cplusplus&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)
 [![Python Solutions](https://img.shields.io/badge/Python%20Solutions-32-blue?style=flat-square&logo=python&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)
-[![Go Solutions](https://img.shields.io/badge/Go%20Solutions-2-blue?style=flat-square&logo=go&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)
+[![Go Solutions](https://img.shields.io/badge/Go%20Solutions-4-blue?style=flat-square&logo=go&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)
 
 </div>
 
@@ -136,7 +136,7 @@ Pre-commit hooks can be installed to format, lint, and run tests before committi
 | 45 | [Jump Game II](https://leetcode.com/problems/jump-game-ii/) | Medium | Dynamic Programming | [Python](./problems/jump_game_ii/jump_game_ii_dynamic_programming.py), [C++](./problems/jump_game_ii/jump_game_ii_dynamic_programming.cc) | _O(n^2)_ | _O(n)_ |  |
 |  |  |  | Greedy | [Python](./problems/jump_game_ii/jump_game_ii_greedy.py), [C++](./problems/jump_game_ii/jump_game_ii_greedy.cc) | _O(n)_ | _O(1)_ |  |
 | 55 | [Jump Game](https://leetcode.com/problems/jump-game/) | Medium | Dynamic Programming | [Python](./problems/jump_game/jump_game_dynamic_programming.py), [C++](./problems/jump_game/jump_game_dynamic_programming.cc) | _O(n^2)_ | _O(n)_ |  |
-|  |  |  | Greedy | [Python](./problems/jump_game/jump_game_greedy.py), [C++](./problems/jump_game/jump_game_greedy.cc) | _O(n)_ | _O(1)_ |  |
+|  |  |  | Greedy | [Python](./problems/jump_game/jump_game_greedy.py), [C++](./problems/jump_game/jump_game_greedy.cc), [Go](./problems/jump_game/jump_game_greedy.go) | _O(n)_ | _O(1)_ |  |
 | 58 | [Length of Last Word](https://leetcode.com/problems/length-of-last-word/) | Easy | String Traversal | [Python](./problems/length_of_last_word/length_of_last_word.py), [C++](./problems/length_of_last_word/length_of_last_word.cc) | _O(n)_ | _O(1)_ |  |
 | 68 | [Text Justification](https://leetcode.com/problems/text-justification/) | Hard | Greedy | [Python](./problems/text_justification/text_justification.py), [C++](./problems/text_justification/text_justification.cc) | _O(k * maxWidth), where k is the number of lines_ | _O(maxWidth)_ |  |
 | 80 | [Remove Duplicates from Sorted Array II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/) | Medium | Two Pointers | [Python](./problems/remove_duplicates_from_sorted_array_ii/remove_duplicates_from_sorted_array_ii.py), [C++](./problems/remove_duplicates_from_sorted_array_ii/remove_duplicates_from_sorted_array_ii.cc) | _O(n)_ | _O(1)_ |  |
@@ -144,7 +144,7 @@ Pre-commit hooks can be installed to format, lint, and run tests before committi
 | 121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Easy | Dynamic Programming | [Python](./problems/best_time_to_buy_and_sell_stock/best_time_to_buy_and_sell_stock_dynamic_programming.py), [C++](./problems/best_time_to_buy_and_sell_stock/best_time_to_buy_and_sell_stock_dynamic_programming.cc) | _O(n)_ | _O(1)_ |  |
 |  |  |  | Greedy | [Python](./problems/best_time_to_buy_and_sell_stock/best_time_to_buy_and_sell_stock_greedy.py), [C++](./problems/best_time_to_buy_and_sell_stock/best_time_to_buy_and_sell_stock_greedy.cc) | _O(n)_ | _O(1)_ |  |
 | 122 | [Best Time to Buy and Sell Stock II](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/) | Medium | Dynamic Programming | [Python](./problems/best_time_to_buy_and_sell_stock_ii/best_time_to_buy_and_sell_stock_ii_dynamic_programming.py), [C++](./problems/best_time_to_buy_and_sell_stock_ii/best_time_to_buy_and_sell_stock_ii_dynamic_programming.cc) | _O(n)_ | _O(1)_ |  |
-|  |  |  | Greedy | [Python](./problems/best_time_to_buy_and_sell_stock_ii/best_time_to_buy_and_sell_stock_ii_greedy.py), [C++](./problems/best_time_to_buy_and_sell_stock_ii/best_time_to_buy_and_sell_stock_ii_greedy.cc) | _O(n)_ | _O(1)_ |  |
+|  |  |  | Greedy | [Python](./problems/best_time_to_buy_and_sell_stock_ii/best_time_to_buy_and_sell_stock_ii_greedy.py), [C++](./problems/best_time_to_buy_and_sell_stock_ii/best_time_to_buy_and_sell_stock_ii_greedy.cc), [Go](./problems/best_time_to_buy_and_sell_stock_ii/best_time_to_buy_and_sell_stock_ii_greedy.go) | _O(n)_ | _O(1)_ |  |
 | 134 | [Gas Station](https://leetcode.com/problems/gas-station/) | Medium | Greedy | [Python](./problems/gas_station/gas_station_greedy.py), [C++](./problems/gas_station/gas_station_greedy.cc) | _O(n)_ | _O(1)_ |  |
 | 135 | [Candy](https://leetcode.com/problems/candy/) | Hard | Greedy (Two Passes) | [Python](./problems/candy/candy.py), [C++](./problems/candy/candy.cc), [Go](./problems/candy/candy.go) | _O(n)_ | _O(n)_ |  |
 | 151 | [Reverse Words in a String](https://leetcode.com/problems/reverse-words-in-a-string/) | Medium | In-Place Reversal | [Python](./problems/reverse_words_in_a_string/reverse_words_in_a_string_two_pointers.py), [C++](./problems/reverse_words_in_a_string/reverse_words_in_a_string_two_pointers.cc) | _O(n)_ | _O(1)_ |  |

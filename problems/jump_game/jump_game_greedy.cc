@@ -4,10 +4,9 @@
 bool canJump(std::vector<int> &nums) {
     const int n = static_cast<int>(nums.size());
     int goalPost = n - 1;
-    for (int rI = n - 2; rI >= 0; rI--) {
-        const int maxJump = nums[rI];
-        if (goalPost - rI <= maxJump) {
-            goalPost = rI;
+    for (int i = n - 2; i >= 0; i--) {
+        if (i + nums[i] >= goalPost) {
+            goalPost = i;
         }
     }
 
