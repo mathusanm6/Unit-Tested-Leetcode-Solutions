@@ -11,7 +11,7 @@
 
 [![C++ Solutions](https://img.shields.io/badge/C%2B%2B%20Solutions-32-blue?style=flat-square&logo=cplusplus&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)
 [![Python Solutions](https://img.shields.io/badge/Python%20Solutions-32-blue?style=flat-square&logo=python&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)
-[![Go Solutions](https://img.shields.io/badge/Go%20Solutions-1-blue?style=flat-square&logo=go&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)
+[![Go Solutions](https://img.shields.io/badge/Go%20Solutions-2-blue?style=flat-square&logo=go&logoColor=white)](https://github.com/mathusanm6/LeetCode/tree/main/problems)
 
 </div>
 
